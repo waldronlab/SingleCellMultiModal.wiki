@@ -1,8 +1,6 @@
 April 28, 2020
 
-# Contributing Guidelines
-
-## Overview
+# Overview
 
 Thank you for your interest\!
 
@@ -11,12 +9,12 @@ similar pre-processing techniques from several different technologies.
 In particular, our initial focus is on providing data from `scNMT` and
 `scM&T` technologies but all multi-modal technologies are welcome.
 
-## List of Multi-modal Datasets
+# List of Multi-modal Datasets
 
 Please see this spreadsheet for a list of available datasets: [Google
 Drive Sheet](https://drive.google.com/drive)
 
-## Contributing
+# Contributing
 
 In order to contribute, we require data in a specific format. Aside from
 the usual required `metadata.csv` documentation in the package,
@@ -101,12 +99,12 @@ head(read.csv(meta))
 #> 6 mouse_gastrulation
 ```
 
-## vignettes
+# vignettes
 
 Contributors are required to demonstrate user-level functionality via
 examples in a vignette for each contributed dataset.
 
-## R
+# R
 
 Ideally, the interface for the contributed dataset should be similar to
 that of `scNMT` so that users have a sense of consistency in the usage
@@ -127,9 +125,9 @@ scNMT(dataType = "mouse_gastrulation", mode = "*", dry.run = TRUE)
 #>     met_p300, met_promoter, rna
 ```
 
-## inst/\*
+# inst/\*
 
-### extdata/
+## extdata/
 
 The data should be organized in a data directory (`directory` argument
 in `make_metadata`) that includes another folder with the name of the
@@ -214,7 +212,7 @@ bind the new metadata data.frame to the one obtained from the package:
 #> 2         https://online/location/where/data/is/obtained        RDA
 ```
 
-#### Saving the data
+### Saving the data
 
 After creating a metadata `data.frame`, the contributor can save the
 dataset as a `.csv` file using `write.table`.
@@ -239,7 +237,7 @@ write.table(
 )
 ```
 
-### Documenting diverse data
+## Documenting diverse data
 
 In the case that the contributed data is not uniform, the `data.frame`
 will account for all contributed data files. For example, if the
