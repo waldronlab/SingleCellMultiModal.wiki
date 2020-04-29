@@ -23,7 +23,9 @@ metadata table that indicates the name of the contributed dataset.
 
 ``` r
 library(SingleCellMultiModal)
+```
 
+``` r
 meta <- system.file("extdata", "metadata.csv", package = "SingleCellMultiModal",
     mustWork = TRUE)
 head(read.csv(meta))
@@ -170,12 +172,12 @@ dataset. The example below shows the currently present datasets
 
 ``` r
 (scmeta <- read.table(docu, header = TRUE))
-#>                                                      DataProvider
-#> 1 Dept. of Bioinformatics, The Babraham Institute, United Kingdom
-#>   TaxonomyId      Species
-#> 1      10090 Mus musculus
-#>                                                SourceUrl SourceType
-#> 1 https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ        RDS
+#>                                                      DataProvider TaxonomyId
+#> 1 Dept. of Bioinformatics, The Babraham Institute, United Kingdom      10090
+#>        Species                                              SourceUrl
+#> 1 Mus musculus https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ
+#>   SourceType
+#> 1        RDS
 ```
 
 Contributors can create an entry to `singlecellmultimodal.csv` as a
@@ -201,15 +203,15 @@ bind the new metadata data.frame to the one obtained from the package:
 
 ``` r
 (newtable <- rbind(scmeta, mymeta))
-#>                                                      DataProvider
-#> 1 Dept. of Bioinformatics, The Babraham Institute, United Kingdom
-#> 2                               Institute for Population Genetics
-#>   TaxonomyId      Species
-#> 1      10090 Mus musculus
-#> 2       9606 Homo sapiens
-#>                                                SourceUrl SourceType
-#> 1 https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ        RDS
-#> 2         https://online/location/where/data/is/obtained        RDA
+#>                                                      DataProvider TaxonomyId
+#> 1 Dept. of Bioinformatics, The Babraham Institute, United Kingdom      10090
+#> 2                               Institute for Population Genetics       9606
+#>        Species                                              SourceUrl
+#> 1 Mus musculus https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ
+#> 2 Homo sapiens         https://online/location/where/data/is/obtained
+#>   SourceType
+#> 1        RDS
+#> 2        RDA
 ```
 
 ### Saving the data
@@ -255,12 +257,12 @@ the number of files to be uploaded.
     SourceType = c("RDS", "XML"),
     stringsAsFactors = FALSE
 ))
-#>                       DataProvider TaxonomyId      Species
-#> 1 Institute of Population Genetics       9606 Homo sapiens
-#> 2           Genetic Science Center       9606 Homo sapiens
-#>             SourceUrl SourceType
-#> 1 https://science/org        RDS
-#> 2 https://science/gov        XML
+#>                       DataProvider TaxonomyId      Species           SourceUrl
+#> 1 Institute of Population Genetics       9606 Homo sapiens https://science/org
+#> 2           Genetic Science Center       9606 Homo sapiens https://science/gov
+#>   SourceType
+#> 1        RDS
+#> 2        XML
 ```
 
 ## scripts/
@@ -291,7 +293,9 @@ The contributor should then create a Pull Request on
 If you are interested in contributing, I can help you go over the
 contribution and submission. Please contact me either on the
 [Bioc-community Slack](https://community-bioc.slack.com) (mramos148) or
-at marcel {dot} ramos \[at\] sph (dot) cuny (dot) edu.
+at marcel {dot} ramos \[at\] sph (dot) cuny (dot) edu. If you need to
+sign up to the community Slack channel, follow this link:
+<https://bioc-community.herokuapp.com/>
 
 ## sessionInfo
 
@@ -316,50 +320,48 @@ at marcel {dot} ramos \[at\] sph (dot) cuny (dot) edu.
     #> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
     #> 
     #> attached base packages:
-    #> [1] stats4    parallel  stats     graphics  grDevices utils     datasets 
+    #> [1] parallel  stats4    stats     graphics  grDevices utils     datasets 
     #> [8] methods   base     
     #> 
     #> other attached packages:
-    #>  [1] futile.logger_1.4.3          SingleCellMultiModal_0.99.15
-    #>  [3] MultiAssayExperiment_1.15.0  SummarizedExperiment_1.19.0 
-    #>  [5] DelayedArray_0.15.0          matrixStats_0.56.0          
-    #>  [7] Biobase_2.49.0               GenomicRanges_1.41.0        
-    #>  [9] GenomeInfoDb_1.25.0          IRanges_2.23.0              
-    #> [11] S4Vectors_0.27.0             BiocGenerics_0.35.0         
-    #> [13] nvimcom_0.9-83               colorout_1.2-2              
+    #>  [1] SingleCellMultiModal_0.99.15 MultiAssayExperiment_1.15.0 
+    #>  [3] SummarizedExperiment_1.19.0  DelayedArray_0.15.0         
+    #>  [5] matrixStats_0.56.0           Biobase_2.49.0              
+    #>  [7] GenomicRanges_1.41.0         GenomeInfoDb_1.25.0         
+    #>  [9] IRanges_2.23.0               S4Vectors_0.27.0            
+    #> [11] BiocGenerics_0.35.0          nvimcom_0.9-83              
+    #> [13] colorout_1.2-2              
     #> 
     #> loaded via a namespace (and not attached):
     #>  [1] Rcpp_1.0.4.6                  lattice_0.20-41              
     #>  [3] assertthat_0.2.1              digest_0.6.25                
     #>  [5] mime_0.9                      BiocFileCache_1.13.0         
-    #>  [7] R6_2.4.1                      futile.options_1.0.1         
-    #>  [9] RSQLite_2.2.0                 evaluate_0.14                
-    #> [11] httr_1.4.1                    pillar_1.4.3                 
-    #> [13] zlibbioc_1.35.0               rlang_0.4.5                  
-    #> [15] curl_4.3                      blob_1.2.1                   
-    #> [17] Matrix_1.2-18                 rmarkdown_2.1                
-    #> [19] AnnotationHub_2.19.12         stringr_1.4.0                
-    #> [21] RCurl_1.98-1.2                bit_1.1-15.2                 
-    #> [23] shiny_1.4.0.2                 compiler_4.0.0               
-    #> [25] httpuv_1.5.2                  xfun_0.13                    
-    #> [27] pkgconfig_2.0.3               htmltools_0.4.0              
-    #> [29] tidyselect_1.0.0              tibble_3.0.1                 
-    #> [31] GenomeInfoDbData_1.2.3        interactiveDisplayBase_1.27.0
-    #> [33] codetools_0.2-16              crayon_1.3.4                 
-    #> [35] dplyr_0.8.5                   dbplyr_1.4.3                 
-    #> [37] later_1.0.0                   bitops_1.0-6                 
-    #> [39] rappdirs_0.3.1                grid_4.0.0                   
-    #> [41] xtable_1.8-4                  lifecycle_0.2.0              
-    #> [43] DBI_1.1.0                     formatR_1.7                  
-    #> [45] magrittr_1.5                  stringi_1.4.6                
-    #> [47] XVector_0.29.0                promises_1.1.0               
-    #> [49] ellipsis_0.3.0                vctrs_0.2.4                  
-    #> [51] lambda.r_1.2.4                tools_4.0.0                  
-    #> [53] bit64_0.9-7                   glue_1.4.0                   
-    #> [55] purrr_0.3.4                   BiocVersion_3.12.0           
-    #> [57] fastmap_1.0.1                 yaml_2.2.1                   
-    #> [59] AnnotationDbi_1.51.0          ExperimentHub_1.15.0         
-    #> [61] BiocManager_1.30.10           memoise_1.1.0                
-    #> [63] knitr_1.28
+    #>  [7] R6_2.4.1                      RSQLite_2.2.0                
+    #>  [9] evaluate_0.14                 httr_1.4.1                   
+    #> [11] pillar_1.4.3                  zlibbioc_1.35.0              
+    #> [13] rlang_0.4.5                   curl_4.3                     
+    #> [15] blob_1.2.1                    Matrix_1.2-18                
+    #> [17] rmarkdown_2.1                 AnnotationHub_2.19.12        
+    #> [19] stringr_1.4.0                 RCurl_1.98-1.2               
+    #> [21] bit_1.1-15.2                  shiny_1.4.0.2                
+    #> [23] compiler_4.0.0                httpuv_1.5.2                 
+    #> [25] xfun_0.13                     pkgconfig_2.0.3              
+    #> [27] htmltools_0.4.0               tidyselect_1.0.0             
+    #> [29] tibble_3.0.1                  GenomeInfoDbData_1.2.3       
+    #> [31] interactiveDisplayBase_1.27.0 codetools_0.2-16             
+    #> [33] crayon_1.3.4                  dplyr_0.8.5                  
+    #> [35] dbplyr_1.4.3                  later_1.0.0                  
+    #> [37] bitops_1.0-6                  rappdirs_0.3.1               
+    #> [39] grid_4.0.0                    xtable_1.8-4                 
+    #> [41] lifecycle_0.2.0               DBI_1.1.0                    
+    #> [43] magrittr_1.5                  stringi_1.4.6                
+    #> [45] XVector_0.29.0                promises_1.1.0               
+    #> [47] ellipsis_0.3.0                vctrs_0.2.4                  
+    #> [49] tools_4.0.0                   bit64_0.9-7                  
+    #> [51] glue_1.4.0                    purrr_0.3.4                  
+    #> [53] BiocVersion_3.12.0            fastmap_1.0.1                
+    #> [55] yaml_2.2.1                    AnnotationDbi_1.51.0         
+    #> [57] ExperimentHub_1.15.0          BiocManager_1.30.10          
+    #> [59] memoise_1.1.0                 knitr_1.28
 
 </details>
