@@ -1,4 +1,4 @@
-April 28, 2020
+April 29, 2020
 
 # Overview
 
@@ -263,10 +263,13 @@ the number of files to be uploaded.
 #> 2 https://science/gov        XML
 ```
 
+## scripts/
+
 Once the data is ready, the user can use the function in
-`make-metadata.R`. A typicall call to `make_metadata` will either add to
-the metadata or replace it entirely. The easiest for current
-contributors is to `append` rows to the metadata file.
+`make-metadata.R` in the `scripts` folder. A typical call to
+`make_metadata` will either add to the metadata or replace it entirely.
+The easiest for current contributors is to `append` rows to the metadata
+file.
 
 ``` r
 make_metadata(
@@ -285,4 +288,78 @@ directory from a GitHub / git checkout (`git clone ...`).
 The contributor should then create a Pull Request on
 [GitHub](https://github.com/waldronlab/SingleCellMultiModal/pulls).
 
-\[Work In Progress\]
+If you are interested in contributing, I can help you go over the
+contribution and submission. Please contact me either on the
+[Bioc-community Slack](https://community-bioc.slack.com) (mramos148) or
+at marcel {dot} ramos \[at\] sph (dot) cuny (dot) edu.
+
+## sessionInfo
+
+<details>
+
+<summary> sessionInfo </summary>
+
+    #> R version 4.0.0 beta (2020-04-14 r78225)
+    #> Platform: x86_64-pc-linux-gnu (64-bit)
+    #> Running under: Ubuntu 19.10
+    #> 
+    #> Matrix products: default
+    #> BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.8.0
+    #> LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.8.0
+    #> 
+    #> locale:
+    #>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
+    #>  [3] LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
+    #>  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+    #>  [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                 
+    #>  [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+    #> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
+    #> 
+    #> attached base packages:
+    #> [1] stats4    parallel  stats     graphics  grDevices utils     datasets 
+    #> [8] methods   base     
+    #> 
+    #> other attached packages:
+    #>  [1] futile.logger_1.4.3          SingleCellMultiModal_0.99.15
+    #>  [3] MultiAssayExperiment_1.15.0  SummarizedExperiment_1.19.0 
+    #>  [5] DelayedArray_0.15.0          matrixStats_0.56.0          
+    #>  [7] Biobase_2.49.0               GenomicRanges_1.41.0        
+    #>  [9] GenomeInfoDb_1.25.0          IRanges_2.23.0              
+    #> [11] S4Vectors_0.27.0             BiocGenerics_0.35.0         
+    #> [13] nvimcom_0.9-83               colorout_1.2-2              
+    #> 
+    #> loaded via a namespace (and not attached):
+    #>  [1] Rcpp_1.0.4.6                  lattice_0.20-41              
+    #>  [3] assertthat_0.2.1              digest_0.6.25                
+    #>  [5] mime_0.9                      BiocFileCache_1.13.0         
+    #>  [7] R6_2.4.1                      futile.options_1.0.1         
+    #>  [9] RSQLite_2.2.0                 evaluate_0.14                
+    #> [11] httr_1.4.1                    pillar_1.4.3                 
+    #> [13] zlibbioc_1.35.0               rlang_0.4.5                  
+    #> [15] curl_4.3                      blob_1.2.1                   
+    #> [17] Matrix_1.2-18                 rmarkdown_2.1                
+    #> [19] AnnotationHub_2.19.12         stringr_1.4.0                
+    #> [21] RCurl_1.98-1.2                bit_1.1-15.2                 
+    #> [23] shiny_1.4.0.2                 compiler_4.0.0               
+    #> [25] httpuv_1.5.2                  xfun_0.13                    
+    #> [27] pkgconfig_2.0.3               htmltools_0.4.0              
+    #> [29] tidyselect_1.0.0              tibble_3.0.1                 
+    #> [31] GenomeInfoDbData_1.2.3        interactiveDisplayBase_1.27.0
+    #> [33] codetools_0.2-16              crayon_1.3.4                 
+    #> [35] dplyr_0.8.5                   dbplyr_1.4.3                 
+    #> [37] later_1.0.0                   bitops_1.0-6                 
+    #> [39] rappdirs_0.3.1                grid_4.0.0                   
+    #> [41] xtable_1.8-4                  lifecycle_0.2.0              
+    #> [43] DBI_1.1.0                     formatR_1.7                  
+    #> [45] magrittr_1.5                  stringi_1.4.6                
+    #> [47] XVector_0.29.0                promises_1.1.0               
+    #> [49] ellipsis_0.3.0                vctrs_0.2.4                  
+    #> [51] lambda.r_1.2.4                tools_4.0.0                  
+    #> [53] bit64_0.9-7                   glue_1.4.0                   
+    #> [55] purrr_0.3.4                   BiocVersion_3.12.0           
+    #> [57] fastmap_1.0.1                 yaml_2.2.1                   
+    #> [59] AnnotationDbi_1.51.0          ExperimentHub_1.15.0         
+    #> [61] BiocManager_1.30.10           memoise_1.1.0                
+    #> [63] knitr_1.28
+
+</details>
