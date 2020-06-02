@@ -1,4 +1,4 @@
-April 29, 2020
+June 02, 2020
 
 # Overview
 
@@ -161,8 +161,10 @@ documentation using a file from a `data.frame`.
 Interested contributors should modify the file in the location here:
 
 ``` r
-(docu <- system.file("extdata", "docuData", "singlecellmultimodal.csv",
-    package = "SingleCellMultiModal", mustWork = TRUE))
+(
+    docu <- system.file("extdata", "docuData", "singlecellmultimodal.csv",
+        package = "SingleCellMultiModal", mustWork = TRUE)
+)
 #> [1] "/media/mr148/1D24A0EA4286043C1/bioc-devel/SingleCellMultiModal/extdata/docuData/singlecellmultimodal.csv"
 ```
 
@@ -171,98 +173,88 @@ dataset. The example below shows the currently present datasets
 (`dataType = "mouse_gastrulation"`):
 
 ``` r
-(scmeta <- read.table(docu, header = TRUE))
+(
+    scmeta <- read.csv(docu, header = TRUE)
+)
 #>                                                      DataProvider TaxonomyId
 #> 1 Dept. of Bioinformatics, The Babraham Institute, United Kingdom      10090
 #>        Species                                              SourceUrl
 #> 1 Mus musculus https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ
-#>   SourceType
-#> 1        RDS
+#>   SourceType           dataType
+#> 1        RDS mouse_gastrulation
 ```
 
 Contributors can create an entry to `singlecellmultimodal.csv` as a
-`data.frame` and add the row:
+`data.frame` and add the row. In this example, we create the data
+already contained in the `.csv` file:
 
 ``` r
-(mymeta <- data.frame(
-    DataProvider = "Institute for Population Genetics",
-    TaxonomyId = "9606",
-    Species = "Homo sapiens",
-    SourceUrl = "https://online/location/where/data/is/obtained",
-    SourceType = "RDA",
-    stringsAsFactors = FALSE
-))
-#>                        DataProvider TaxonomyId      Species
-#> 1 Institute for Population Genetics       9606 Homo sapiens
-#>                                        SourceUrl SourceType
-#> 1 https://online/location/where/data/is/obtained        RDA
-```
-
-If the contributor wishes to build the entire metadata, he/she should
-bind the new metadata data.frame to the one obtained from the package:
-
-``` r
-(newtable <- rbind(scmeta, mymeta))
+(
+    scmeta <- data.frame(
+        DataProvider =
+            "Dept. of Bioinformatics, The Babraham Institute, United Kingdom",
+        TaxonomyId = "10090",
+        Species = "Mus musculus",
+        SourceUrl = "https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ",
+        SourceType = "RDS",
+        dataType = "mouse_gastrulation",
+        stringsAsFactors = FALSE)
+)
 #>                                                      DataProvider TaxonomyId
 #> 1 Dept. of Bioinformatics, The Babraham Institute, United Kingdom      10090
-#> 2                               Institute for Population Genetics       9606
 #>        Species                                              SourceUrl
 #> 1 Mus musculus https://cloudstor.aarnet.edu.au/plus/s/Xzf5vCgAEUVgbfQ
-#> 2 Homo sapiens         https://online/location/where/data/is/obtained
-#>   SourceType
-#> 1        RDS
-#> 2        RDA
+#>   SourceType           dataType
+#> 1        RDS mouse_gastrulation
 ```
+
+If the contributor can then append the metadata to the existing file.
 
 ### Saving the data
 
-After creating a metadata `data.frame`, the contributor can save the
-dataset as a `.csv` file using `write.table`.
+After creating the documentation `data.frame`, the contributor can save
+the dataset as a `.csv` file using `write.csv` and append to the
+existing documentation file.
 
 ``` r
-write.table(
-    newtable,
+write.csv(
+    scmeta,
     file = "../inst/extdata/docuData/singlecellmultimodal.csv",
-    row.names = FALSE
-)
-```
-
-If the contributor wishes to *append* only the contributed datasets to
-the metadata, the contributor can set a unique file name to the saved
-`data.frame`:
-
-``` r
-write.table(
-    mymeta,
-    file = "../inst/extdata/docuData/mymeta.csv",
+    append = TRUE,
     row.names = FALSE
 )
 ```
 
 ## Documenting diverse data
 
-In the case that the contributed data is not uniform, the `data.frame`
-will account for all contributed data files. For example, if the
+In the case that the contributed data is not uniform, meaning that there
+are multiple file types in the data type folder, the `data.frame` will
+have to account for *all* contributed data files. For example, if the
 contributed data has a number of different source types, the contributor
 is required to create a `data.frame` with the number of rows equal to
 the number of files to be uploaded.
 
+In this example, we have two datasets from different source types and
+formats:
+
 ``` r
-(advMeta <- data.frame(
-    DataProvider = c("Institute of Population Genetics",
-        "Genetic Science Center"),
-    TaxonomyId = c("9606", "9606"),
-    Species = c("Homo sapiens", "Homo sapiens"),
-    SourceUrl = c("https://science/org", "https://science/gov"),
-    SourceType = c("RDS", "XML"),
-    stringsAsFactors = FALSE
-))
+(
+    advMeta <- data.frame(
+        DataProvider = c("Institute of Population Genetics",
+            "Genetic Science Center"),
+        TaxonomyId = c("9606", "9606"),
+        Species = c("Homo sapiens", "Homo sapiens"),
+        SourceUrl = c("https://science/org", "https://science/gov"),
+        SourceType = c("RDS", "XML"),
+        dataType = "human_genetics",
+        stringsAsFactors = FALSE)
+)
 #>                       DataProvider TaxonomyId      Species           SourceUrl
 #> 1 Institute of Population Genetics       9606 Homo sapiens https://science/org
 #> 2           Genetic Science Center       9606 Homo sapiens https://science/gov
-#>   SourceType
-#> 1        RDS
-#> 2        XML
+#>   SourceType       dataType
+#> 1        RDS human_genetics
+#> 2        XML human_genetics
 ```
 
 ## scripts/
@@ -276,11 +268,25 @@ file.
 ``` r
 make_metadata(
     directory = "~/data/",
+    dataDirs = "mouse_gastrulation", # also the name of the DataType
+    ext_pattern = "\\.[Rr][Dd][Aa]$",
+    doc_file = "../inst/extdata/docuData/singlecellmultimodal.csv",
+    pkg_name = "SingleCellMultiModal",
+    append = TRUE
+)
+```
+
+The user may also wish to run `dry.run=TRUE` to see the output
+`data.frame` to be added to the `metadata.csv` file.
+
+``` r
+make_metadata(
+    directory = "~/data/",
     dataDirs = "contributed_data", # also the name of the DataType
     ext_pattern = "\\.[Rr][Dd][Aa]$",
     doc_file = "../inst/extdata/docuData/mymeta.csv",
     pkg_name = "SingleCellMultiModal",
-    append = TRUE
+    dry.run = TRUE
 )
 ```
 
@@ -303,13 +309,13 @@ sign up to the community Slack channel, follow this link:
 
 <summary> sessionInfo </summary>
 
-    #> R version 4.0.0 beta (2020-04-14 r78225)
+    #> R version 4.0.0 Patched (2020-05-16 r78478)
     #> Platform: x86_64-pc-linux-gnu (64-bit)
-    #> Running under: Ubuntu 19.10
+    #> Running under: Ubuntu 20.04 LTS
     #> 
     #> Matrix products: default
-    #> BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.8.0
-    #> LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.8.0
+    #> BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.9.0
+    #> LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.9.0
     #> 
     #> locale:
     #>  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -320,17 +326,17 @@ sign up to the community Slack channel, follow this link:
     #> [11] LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
     #> 
     #> attached base packages:
-    #> [1] parallel  stats4    stats     graphics  grDevices utils     datasets 
+    #> [1] stats4    parallel  stats     graphics  grDevices utils     datasets 
     #> [8] methods   base     
     #> 
     #> other attached packages:
-    #>  [1] SingleCellMultiModal_0.99.15 MultiAssayExperiment_1.15.0 
-    #>  [3] SummarizedExperiment_1.19.0  DelayedArray_0.15.0         
-    #>  [5] matrixStats_0.56.0           Biobase_2.49.0              
-    #>  [7] GenomicRanges_1.41.0         GenomeInfoDb_1.25.0         
-    #>  [9] IRanges_2.23.0               S4Vectors_0.27.0            
-    #> [11] BiocGenerics_0.35.0          nvimcom_0.9-83              
-    #> [13] colorout_1.2-2              
+    #>  [1] SingleCellMultiModal_1.1.2  MultiAssayExperiment_1.15.2
+    #>  [3] SummarizedExperiment_1.19.4 DelayedArray_0.15.1        
+    #>  [5] matrixStats_0.56.0          Biobase_2.49.0             
+    #>  [7] GenomicRanges_1.41.1        GenomeInfoDb_1.25.0        
+    #>  [9] IRanges_2.23.5              S4Vectors_0.27.8           
+    #> [11] BiocGenerics_0.35.2         nvimcom_0.9-83             
+    #> [13] colorout_1.2-2             
     #> 
     #> loaded via a namespace (and not attached):
     #>  [1] Rcpp_1.0.4.6                  lattice_0.20-41              
@@ -338,27 +344,27 @@ sign up to the community Slack channel, follow this link:
     #>  [5] mime_0.9                      BiocFileCache_1.13.0         
     #>  [7] R6_2.4.1                      RSQLite_2.2.0                
     #>  [9] evaluate_0.14                 httr_1.4.1                   
-    #> [11] pillar_1.4.3                  zlibbioc_1.35.0              
-    #> [13] rlang_0.4.5                   curl_4.3                     
+    #> [11] pillar_1.4.4                  zlibbioc_1.35.0              
+    #> [13] rlang_0.4.6                   curl_4.3                     
     #> [15] blob_1.2.1                    Matrix_1.2-18                
-    #> [17] rmarkdown_2.1                 AnnotationHub_2.19.12        
+    #> [17] rmarkdown_2.1                 AnnotationHub_2.21.0         
     #> [19] stringr_1.4.0                 RCurl_1.98-1.2               
     #> [21] bit_1.1-15.2                  shiny_1.4.0.2                
-    #> [23] compiler_4.0.0                httpuv_1.5.2                 
-    #> [25] xfun_0.13                     pkgconfig_2.0.3              
-    #> [27] htmltools_0.4.0               tidyselect_1.0.0             
+    #> [23] compiler_4.0.0                httpuv_1.5.3.1               
+    #> [25] xfun_0.14                     pkgconfig_2.0.3              
+    #> [27] htmltools_0.4.0               tidyselect_1.1.0             
     #> [29] tibble_3.0.1                  GenomeInfoDbData_1.2.3       
-    #> [31] interactiveDisplayBase_1.27.0 codetools_0.2-16             
+    #> [31] interactiveDisplayBase_1.27.4 codetools_0.2-16             
     #> [33] crayon_1.3.4                  dplyr_0.8.5                  
-    #> [35] dbplyr_1.4.3                  later_1.0.0                  
+    #> [35] dbplyr_1.4.4                  later_1.0.0                  
     #> [37] bitops_1.0-6                  rappdirs_0.3.1               
     #> [39] grid_4.0.0                    xtable_1.8-4                 
     #> [41] lifecycle_0.2.0               DBI_1.1.0                    
     #> [43] magrittr_1.5                  stringi_1.4.6                
-    #> [45] XVector_0.29.0                promises_1.1.0               
-    #> [47] ellipsis_0.3.0                vctrs_0.2.4                  
+    #> [45] XVector_0.29.1                promises_1.1.0               
+    #> [47] ellipsis_0.3.1                vctrs_0.3.0                  
     #> [49] tools_4.0.0                   bit64_0.9-7                  
-    #> [51] glue_1.4.0                    purrr_0.3.4                  
+    #> [51] glue_1.4.1                    purrr_0.3.4                  
     #> [53] BiocVersion_3.12.0            fastmap_1.0.1                
     #> [55] yaml_2.2.1                    AnnotationDbi_1.51.0         
     #> [57] ExperimentHub_1.15.0          BiocManager_1.30.10          
