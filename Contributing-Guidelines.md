@@ -1,4 +1,4 @@
-June 02, 2020
+June 12, 2020
 
 # Overview
 
@@ -12,7 +12,7 @@ In particular, our initial focus is on providing data from `scNMT` and
 # List of Multi-modal Datasets
 
 Please see this spreadsheet for a list of available datasets: [Google
-Drive Sheet](https://docs.google.com/spreadsheets/d/14Eq_Bt_3tKx_t1UDwan0qZZGWNyK-d2WLXtmoPGB5To/edit)
+Drive Sheet](https://drive.google.com/drive)
 
 # Contributing
 
