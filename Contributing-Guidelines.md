@@ -1,4 +1,4 @@
-January 20, 2021
+January 21, 2021
 
 # Overview
 
@@ -152,6 +152,9 @@ scNMT(
 #> 12 EH3750 met_promoter   11.5 Mb     matrix     2020-09-03             <NA>
 #> 13 EH3751          rna   18.6 Mb     matrix     2020-09-03             <NA>
 ```
+
+**Note**. Contributors should ensure that the documentation is complete
+and the proper data sources have been attributed.
 
 # inst/\*
 
@@ -349,6 +352,14 @@ The user may also wish to run `dry.run=TRUE` to see the output
 
 *Note*. The `make_metadata` function should be run from the base package
 directory from a GitHub / git checkout (`git clone ...`).
+
+# NEWS.md
+
+Contributors should update the `NEWS.md` file with a mention of the
+function and data that are being provided. See the `NEWS.md` for
+examples.
+
+# Next steps
 
 The contributor should then create a Pull Request on
 [GitHub](https://github.com/waldronlab/SingleCellMultiModal/pulls).
